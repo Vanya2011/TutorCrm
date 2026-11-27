@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TutorCrm.Application/TutorCrm.Application.csproj" />
+    <Project Path="src/TutorCrm.Domain/TutorCrm.Domain.csproj" />
+    <Project Path="src/TutorCrm.Infrastructure/TutorCrm.Infrastructure.csproj" />
+    <Project Path="src/TutorCrm.Web/TutorCrm.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TutorCrm.UiTests/TutorCrm.UiTests.csproj" />
+    <Project Path="tests/TutorCrm.UnitTests/TutorCrm.UnitTests.csproj" />
+  </Folder>
+</Solution>
