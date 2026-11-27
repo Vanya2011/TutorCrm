@@ -1,0 +1,12 @@
+@model CreatePaymentDto
+@{
+    ViewData["Title"] = "Нова оплата";
+}
+
+<h1 data-testid="page-title">Нова оплата</h1>
+
+<form asp-action="Create" method="post" novalidate id="payment-form" data-testid="payment-form">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary" id="submit-button" data-testid="submit-button">Зберегти</button>
+    <a asp-action="Index" class="btn btn-outline-secondary" id="cancel-button" data-testid="cancel-button">Скасувати</a>
+</form>

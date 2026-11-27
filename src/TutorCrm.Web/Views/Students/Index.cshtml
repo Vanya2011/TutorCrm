@@ -1,0 +1,49 @@
+@model IReadOnlyList<StudentResponseDto>
+@{
+    ViewData["Title"] = "Учні";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0" data-testid="page-title">Учні</h1>
+    <a asp-action="Create" class="btn btn-primary" id="create-student" data-testid="create-student">Додати учня</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3" id="search-form" data-testid="search-form">
+    <div class="col-sm-8 col-md-6">
+        <input type="text" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Пошук за ПІБ, email або телефоном"
+               id="search-input" data-testid="search-input" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary" id="search-button" data-testid="search-button">Знайти</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="students-empty" data-testid="students-empty">Учнів не знайдено.</p>
+}
+else
+{
+    <table class="table table-hover align-middle" id="students-table" data-testid="students-table">
+        <thead>
+            <tr><th>ПІБ</th><th>Email</th><th>Телефон</th><th>Клас</th><th>Знижка</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr data-testid="student-row" data-id="@s.Id">
+                <td data-testid="student-name"><a asp-action="Details" asp-route-id="@s.Id">@s.FullName</a></td>
+                <td data-testid="student-email">@s.Email</td>
+                <td data-testid="student-phone">@s.Phone</td>
+                <td>@s.Grade</td>
+                <td>@s.DiscountPercent.ToString("0.##") %</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-secondary" data-testid="student-details">Картка</a>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary" data-testid="student-edit">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger" data-testid="student-delete">Видалити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

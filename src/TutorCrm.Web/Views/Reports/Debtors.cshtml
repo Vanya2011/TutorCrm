@@ -1,0 +1,30 @@
+@model IReadOnlyList<StudentBalanceDto>
+@{
+    ViewData["Title"] = "Боржники";
+    var threshold = (decimal)(ViewData["Threshold"] ?? 0m);
+}
+
+<h1 data-testid="page-title">Боржники</h1>
+<p class="text-muted">Учні, баланс яких нижчий за поріг <span data-testid="debt-threshold">@Display.Money(threshold)</span>.</p>
+
+@if (Model.Count == 0)
+{
+    <p class="text-success" id="debtors-empty" data-testid="debtors-empty">Боржників немає.</p>
+}
+else
+{
+    <table class="table table-hover align-middle" id="debtors-table" data-testid="debtors-table">
+        <thead><tr><th>Учень</th><th>Сплачено</th><th>Нараховано</th><th>Баланс</th></tr></thead>
+        <tbody>
+        @foreach (var d in Model)
+        {
+            <tr data-testid="debtor-row" data-id="@d.StudentId">
+                <td data-testid="debtor-name"><a asp-controller="Students" asp-action="Details" asp-route-id="@d.StudentId">@d.FullName</a></td>
+                <td>@Display.Money(d.TotalPaid)</td>
+                <td>@Display.Money(d.TotalCharged)</td>
+                <td class="text-danger fw-semibold" data-testid="debtor-balance" data-value="@Display.Raw(d.Balance)">@Display.Money(d.Balance)</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

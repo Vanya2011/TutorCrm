@@ -1,0 +1,33 @@
+@model CreatePaymentDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary" data-testid="validation-summary"></div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StudentId" class="form-label">Учень *</label>
+        <select asp-for="StudentId" asp-items="(SelectList)ViewBag.Students" class="form-select" data-testid="StudentId">
+            <option value="">— оберіть учня —</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger" id="StudentId-error" data-testid="StudentId-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Amount" class="form-label">Сума, грн *</label>
+        <input asp-for="Amount" type="number" step="0.01" class="form-control" data-testid="Amount" />
+        <span asp-validation-for="Amount" class="text-danger" id="Amount-error" data-testid="Amount-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="PaymentDate" class="form-label">Дата *</label>
+        <input asp-for="PaymentDate" type="date" class="form-control" data-testid="PaymentDate" />
+        <span asp-validation-for="PaymentDate" class="text-danger" id="PaymentDate-error" data-testid="PaymentDate-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Method" class="form-label">Спосіб оплати</label>
+        <select asp-for="Method" asp-items="Display.MethodOptions(Model.Method)" class="form-select" data-testid="Method"></select>
+        <span asp-validation-for="Method" class="text-danger" id="Method-error" data-testid="Method-error"></span>
+    </div>
+    <div class="col-12 mb-3">
+        <label asp-for="Comment" class="form-label">Коментар</label>
+        <input asp-for="Comment" class="form-control" data-testid="Comment" />
+        <span asp-validation-for="Comment" class="text-danger" id="Comment-error" data-testid="Comment-error"></span>
+    </div>
+</div>

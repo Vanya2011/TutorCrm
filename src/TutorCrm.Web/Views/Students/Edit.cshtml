@@ -1,0 +1,13 @@
+@model UpdateStudentDto
+@{
+    ViewData["Title"] = "Редагування учня";
+}
+
+<h1 data-testid="page-title">Редагування учня</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate id="student-form" data-testid="student-form">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary" id="submit-button" data-testid="submit-button">Зберегти</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary" id="cancel-button" data-testid="cancel-button">Скасувати</a>
+</form>

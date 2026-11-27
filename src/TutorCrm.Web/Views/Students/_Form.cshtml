@@ -1,0 +1,41 @@
+@model CreateStudentDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary" data-testid="validation-summary"></div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="FullName" class="form-label">ПІБ *</label>
+        <input asp-for="FullName" class="form-control" data-testid="FullName" />
+        <span asp-validation-for="FullName" class="text-danger" id="FullName-error" data-testid="FullName-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Grade" class="form-label">Клас / рівень</label>
+        <input asp-for="Grade" class="form-control" data-testid="Grade" />
+        <span asp-validation-for="Grade" class="text-danger" id="Grade-error" data-testid="Grade-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Email" class="form-label">Email *</label>
+        <input asp-for="Email" class="form-control" data-testid="Email" />
+        <span asp-validation-for="Email" class="text-danger" id="Email-error" data-testid="Email-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Phone" class="form-label">Телефон *</label>
+        <input asp-for="Phone" class="form-control" placeholder="+380501234567" data-testid="Phone" />
+        <span asp-validation-for="Phone" class="text-danger" id="Phone-error" data-testid="Phone-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ParentContact" class="form-label">Контакт батьків</label>
+        <input asp-for="ParentContact" class="form-control" data-testid="ParentContact" />
+        <span asp-validation-for="ParentContact" class="text-danger" id="ParentContact-error" data-testid="ParentContact-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="DiscountPercent" class="form-label">Знижка, %</label>
+        <input asp-for="DiscountPercent" type="number" step="0.01" class="form-control" data-testid="DiscountPercent" />
+        <span asp-validation-for="DiscountPercent" class="text-danger" id="DiscountPercent-error" data-testid="DiscountPercent-error"></span>
+    </div>
+    <div class="col-12 mb-3">
+        <label asp-for="Notes" class="form-label">Нотатки</label>
+        <textarea asp-for="Notes" class="form-control" rows="3" data-testid="Notes"></textarea>
+        <span asp-validation-for="Notes" class="text-danger" id="Notes-error" data-testid="Notes-error"></span>
+    </div>
+</div>

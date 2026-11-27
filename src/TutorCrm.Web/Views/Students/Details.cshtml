@@ -1,0 +1,110 @@
+@model StudentDetailsViewModel
+@{
+    var s = Model.Student;
+    ViewData["Title"] = s.FullName;
+    var returnUrl = Context.Request.Path.Value;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="mb-0" id="student-full-name" data-testid="student-full-name">@s.FullName</h1>
+    <div>
+        <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-primary" id="edit-student" data-testid="edit-student">Редагувати</a>
+        <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-outline-danger" id="delete-student" data-testid="delete-student">Видалити</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Email</dt><dd class="col-sm-8" data-testid="student-email">@s.Email</dd>
+                <dt class="col-sm-4">Телефон</dt><dd class="col-sm-8" data-testid="student-phone">@s.Phone</dd>
+                <dt class="col-sm-4">Клас / рівень</dt><dd class="col-sm-8" data-testid="student-grade">@s.Grade</dd>
+                <dt class="col-sm-4">Контакт батьків</dt><dd class="col-sm-8">@s.ParentContact</dd>
+                <dt class="col-sm-4">Знижка</dt><dd class="col-sm-8" data-testid="student-discount">@s.DiscountPercent.ToString("0.##") %</dd>
+                <dt class="col-sm-4">Нотатки</dt><dd class="col-sm-8">@s.Notes</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Баланс</h2>
+            <div class="fs-3 fw-semibold @(Model.Balance.Balance < 0 ? "text-danger" : "text-success")"
+                 id="student-balance" data-testid="student-balance" data-value="@Display.Raw(Model.Balance.Balance)">
+                @Display.Money(Model.Balance.Balance)
+            </div>
+            <div class="text-muted small">
+                Сплачено: <span id="student-total-paid" data-testid="student-total-paid" data-value="@Display.Raw(Model.Balance.TotalPaid)">@Display.Money(Model.Balance.TotalPaid)</span><br />
+                Нараховано: <span id="student-total-charged" data-testid="student-total-charged" data-value="@Display.Raw(Model.Balance.TotalCharged)">@Display.Money(Model.Balance.TotalCharged)</span><br />
+                Проведено занять: @Model.Balance.CompletedLessons, пропущено: @Model.Balance.MissedLessons
+            </div>
+        </div></div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h4 mb-0">Заняття</h2>
+    <a asp-controller="Lessons" asp-action="Create" asp-route-studentId="@s.Id" class="btn btn-primary btn-sm" id="add-lesson" data-testid="add-lesson">Запланувати заняття</a>
+</div>
+@if (Model.Lessons.Count == 0)
+{
+    <p class="text-muted" data-testid="lessons-empty">Занять ще немає.</p>
+}
+else
+{
+    <table class="table table-sm align-middle" id="student-lessons-table" data-testid="student-lessons-table">
+        <thead><tr><th>Початок</th><th>Предмет</th><th>Тривалість</th><th>Статус</th><th>Вартість</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var l in Model.Lessons)
+        {
+            <tr data-testid="student-lesson-row" data-id="@l.Id">
+                <td>@Display.DateTime(l.StartTime)</td>
+                <td>@l.SubjectName</td>
+                <td>@l.DurationMinutes хв</td>
+                <td><span class="badge @Display.StatusBadge(l.Status)" data-testid="lesson-status" data-status="@l.Status">@Display.Status(l.Status)</span></td>
+                <td data-testid="lesson-price" data-value="@Display.Raw(l.Price)">@Display.Money(l.Price)</td>
+                <td class="text-end text-nowrap">
+                    @if (l.Status == LessonStatus.Scheduled)
+                    {
+                        <form asp-controller="Lessons" asp-action="SetStatus" asp-route-id="@l.Id" method="post" class="d-inline">
+                            <input type="hidden" name="status" value="@LessonStatus.Completed" />
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            <button type="submit" class="btn btn-sm btn-success" data-testid="lesson-complete">Проведено</button>
+                        </form>
+                    }
+                    <a asp-controller="Lessons" asp-action="Details" asp-route-id="@l.Id" class="btn btn-sm btn-outline-secondary" data-testid="lesson-details">Відкрити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-2 mt-4">
+    <h2 class="h4 mb-0">Оплати</h2>
+    <a asp-controller="Payments" asp-action="Create" asp-route-studentId="@s.Id" class="btn btn-primary btn-sm" id="add-payment" data-testid="add-payment">Додати оплату</a>
+</div>
+@if (Model.Payments.Count == 0)
+{
+    <p class="text-muted" data-testid="payments-empty">Оплат ще немає.</p>
+}
+else
+{
+    <table class="table table-sm align-middle" id="student-payments-table" data-testid="student-payments-table">
+        <thead><tr><th>Дата</th><th>Сума</th><th>Спосіб</th><th>Коментар</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.Payments)
+        {
+            <tr data-testid="student-payment-row" data-id="@p.Id">
+                <td>@Display.Date(p.PaymentDate)</td>
+                <td data-testid="payment-amount" data-value="@Display.Raw(p.Amount)">@Display.Money(p.Amount)</td>
+                <td>@Display.Method(p.Method)</td>
+                <td>@p.Comment</td>
+                <td class="text-end"><a asp-controller="Payments" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">Редагувати</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mt-3" id="back-to-list" data-testid="back-to-list">&larr; До списку учнів</a>

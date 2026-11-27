@@ -1,0 +1,44 @@
+@model CreateLessonDto
+
+<div asp-validation-summary="ModelOnly" class="text-danger" id="validation-summary" data-testid="validation-summary"></div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="StudentId" class="form-label">Учень *</label>
+        <select asp-for="StudentId" asp-items="(SelectList)ViewBag.Students" class="form-select" data-testid="StudentId">
+            <option value="">— оберіть учня —</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger" id="StudentId-error" data-testid="StudentId-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="SubjectId" class="form-label">Предмет *</label>
+        <select asp-for="SubjectId" asp-items="(SelectList)ViewBag.Subjects" class="form-select" data-testid="SubjectId">
+            <option value="">— оберіть предмет —</option>
+        </select>
+        <span asp-validation-for="SubjectId" class="text-danger" id="SubjectId-error" data-testid="SubjectId-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="StartTime" class="form-label">Початок *</label>
+        <input asp-for="StartTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" data-testid="StartTime" />
+        <span asp-validation-for="StartTime" class="text-danger" id="StartTime-error" data-testid="StartTime-error"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="DurationMinutes" class="form-label">Тривалість, хв *</label>
+        <input asp-for="DurationMinutes" type="number" step="5" class="form-control" data-testid="DurationMinutes" />
+        <span asp-validation-for="DurationMinutes" class="text-danger" id="DurationMinutes-error" data-testid="DurationMinutes-error"></span>
+    </div>
+    @if (Model is UpdateLessonDto update)
+    {
+        <div class="col-md-6 mb-3">
+            <label for="Status" class="form-label">Статус</label>
+            <select id="Status" name="Status" asp-items="Display.StatusOptions(update.Status)" class="form-select" data-testid="Status"></select>
+            @Html.ValidationMessage("Status", null, new { @class = "text-danger", id = "Status-error", data_testid = "Status-error" })
+        </div>
+    }
+    <div class="col-12 mb-3">
+        <label asp-for="Notes" class="form-label">Нотатки / тема</label>
+        <textarea asp-for="Notes" class="form-control" rows="3" data-testid="Notes"></textarea>
+        <span asp-validation-for="Notes" class="text-danger" id="Notes-error" data-testid="Notes-error"></span>
+    </div>
+</div>
+<p class="text-muted small">Вартість розраховується автоматично: ставка предмета × тривалість × (1 − знижка учня).</p>

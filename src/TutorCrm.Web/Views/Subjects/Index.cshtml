@@ -1,0 +1,34 @@
+@model IReadOnlyList<SubjectResponseDto>
+@{
+    ViewData["Title"] = "Предмети";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0" data-testid="page-title">Предмети</h1>
+    <a asp-action="Create" class="btn btn-primary" id="create-subject" data-testid="create-subject">Додати предмет</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="subjects-empty" data-testid="subjects-empty">Предметів ще немає.</p>
+}
+else
+{
+    <table class="table table-hover align-middle" id="subjects-table" data-testid="subjects-table">
+        <thead><tr><th>Назва</th><th>Опис</th><th>Ставка</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr data-testid="subject-row" data-id="@s.Id">
+                <td data-testid="subject-name">@s.Name</td>
+                <td>@s.Description</td>
+                <td data-testid="subject-rate" data-value="@Display.Raw(s.HourlyRate)">@Display.Money(s.HourlyRate) / год</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary" data-testid="subject-edit">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger" data-testid="subject-delete">Видалити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

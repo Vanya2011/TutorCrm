@@ -1,0 +1,38 @@
+@model IReadOnlyList<StudentBalanceDto>
+@{
+    ViewData["Title"] = "Баланси учнів";
+}
+
+<h1 data-testid="page-title">Баланси учнів</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="balances-empty" data-testid="balances-empty">Учнів ще немає.</p>
+}
+else
+{
+    <table class="table table-hover align-middle" id="balances-table" data-testid="balances-table">
+        <thead><tr><th>Учень</th><th>Проведено</th><th>Пропущено</th><th>Сплачено</th><th>Нараховано</th><th>Баланс</th></tr></thead>
+        <tbody>
+        @foreach (var b in Model)
+        {
+            <tr data-testid="balance-row" data-id="@b.StudentId">
+                <td><a asp-controller="Students" asp-action="Details" asp-route-id="@b.StudentId">@b.FullName</a></td>
+                <td>@b.CompletedLessons</td>
+                <td>@b.MissedLessons</td>
+                <td>@Display.Money(b.TotalPaid)</td>
+                <td>@Display.Money(b.TotalCharged)</td>
+                <td class="fw-semibold @(b.Balance < 0 ? "text-danger" : "text-success")" data-testid="balance-value" data-value="@Display.Raw(b.Balance)">@Display.Money(b.Balance)</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+            <tr class="fw-semibold">
+                <td colspan="3">Разом</td>
+                <td>@Display.Money(Model.Sum(b => b.TotalPaid))</td>
+                <td>@Display.Money(Model.Sum(b => b.TotalCharged))</td>
+                <td>@Display.Money(Model.Sum(b => b.Balance))</td>
+            </tr>
+        </tfoot>
+    </table>
+}

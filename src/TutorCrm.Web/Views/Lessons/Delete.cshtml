@@ -1,0 +1,14 @@
+@model LessonResponseDto
+@{
+    ViewData["Title"] = "Видалення заняття";
+}
+
+<h1 data-testid="page-title">Видалити заняття?</h1>
+<div class="alert alert-warning">
+    @Model.SubjectName, @Model.StudentName — @Display.DateTime(Model.StartTime) (@Display.Status(Model.Status))
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" id="delete-form" data-testid="delete-form">
+    <button type="submit" class="btn btn-danger" id="confirm-delete" data-testid="confirm-delete">Видалити</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary" id="cancel-button" data-testid="cancel-button">Скасувати</a>
+</form>

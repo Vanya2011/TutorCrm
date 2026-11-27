@@ -1,0 +1,36 @@
+@model IReadOnlyList<PaymentResponseDto>
+@{
+    ViewData["Title"] = "Оплати";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0" data-testid="page-title">Оплати</h1>
+    <a asp-action="Create" class="btn btn-primary" id="create-payment" data-testid="create-payment">Додати оплату</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted" id="payments-empty" data-testid="payments-empty">Оплат ще немає.</p>
+}
+else
+{
+    <table class="table table-hover align-middle" id="payments-table" data-testid="payments-table">
+        <thead><tr><th>Дата</th><th>Учень</th><th>Сума</th><th>Спосіб</th><th>Коментар</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr data-testid="payment-row" data-id="@p.Id">
+                <td>@Display.Date(p.PaymentDate)</td>
+                <td data-testid="payment-student"><a asp-controller="Students" asp-action="Details" asp-route-id="@p.StudentId">@p.StudentName</a></td>
+                <td data-testid="payment-amount" data-value="@Display.Raw(p.Amount)">@Display.Money(p.Amount)</td>
+                <td>@Display.Method(p.Method)</td>
+                <td>@p.Comment</td>
+                <td class="text-end text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary" data-testid="payment-edit">Редагувати</a>
+                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger" data-testid="payment-delete">Видалити</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

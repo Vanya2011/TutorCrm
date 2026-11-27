@@ -1,8 +1,61 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Головна";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="mb-4" data-testid="page-title">Панель репетитора</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="text-muted">Учнів</div>
+            <div class="fs-2 fw-semibold" id="stat-students" data-testid="stat-students">@Model.StudentsCount</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="text-muted">Предметів</div>
+            <div class="fs-2 fw-semibold" id="stat-subjects" data-testid="stat-subjects">@Model.SubjectsCount</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="text-muted">Боржників</div>
+            <div class="fs-2 fw-semibold text-danger" id="stat-debtors" data-testid="stat-debtors">@Model.DebtorsCount</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="text-muted">Надходження за місяць</div>
+            <div class="fs-4 fw-semibold text-success" id="stat-income" data-testid="stat-income">@Display.Money(Model.MonthIncome)</div>
+        </div></div>
+    </div>
 </div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h4 mb-0">Найближчі заняття</h2>
+    <a class="btn btn-primary" id="dashboard-new-lesson" data-testid="dashboard-new-lesson" asp-controller="Lessons" asp-action="Create">Запланувати заняття</a>
+</div>
+
+@if (Model.UpcomingLessons.Count == 0)
+{
+    <p class="text-muted" id="upcoming-empty" data-testid="upcoming-empty">Запланованих занять немає.</p>
+}
+else
+{
+    <table class="table table-striped align-middle" id="upcoming-table" data-testid="upcoming-table">
+        <thead><tr><th>Початок</th><th>Учень</th><th>Предмет</th><th>Тривалість</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var lesson in Model.UpcomingLessons)
+        {
+            <tr data-testid="upcoming-row" data-id="@lesson.Id">
+                <td>@Display.DateTime(lesson.StartTime)</td>
+                <td>@lesson.StudentName</td>
+                <td>@lesson.SubjectName</td>
+                <td>@lesson.DurationMinutes хв</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-secondary" asp-controller="Lessons" asp-action="Details" asp-route-id="@lesson.Id">Відкрити</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,39 @@
+@model LessonResponseDto
+@{
+    ViewData["Title"] = "Заняття";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="mb-0" data-testid="page-title">Заняття: @Model.SubjectName</h1>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary" id="edit-lesson" data-testid="edit-lesson">Редагувати</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger" id="delete-lesson" data-testid="delete-lesson">Видалити</a>
+    </div>
+</div>
+
+<div class="card mb-3"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Учень</dt>
+        <dd class="col-sm-9"><a asp-controller="Students" asp-action="Details" asp-route-id="@Model.StudentId" id="lesson-student-link" data-testid="lesson-student-link">@Model.StudentName</a></dd>
+        <dt class="col-sm-3">Предмет</dt><dd class="col-sm-9" data-testid="lesson-subject">@Model.SubjectName</dd>
+        <dt class="col-sm-3">Час</dt><dd class="col-sm-9" data-testid="lesson-time">@Display.DateTime(Model.StartTime) – @Model.EndTime.ToString("HH:mm") (@Model.DurationMinutes хв)</dd>
+        <dt class="col-sm-3">Статус</dt>
+        <dd class="col-sm-9"><span class="badge @Display.StatusBadge(Model.Status)" id="lesson-status" data-testid="lesson-status" data-status="@Model.Status">@Display.Status(Model.Status)</span></dd>
+        <dt class="col-sm-3">Вартість</dt>
+        <dd class="col-sm-9" id="lesson-price" data-testid="lesson-price" data-value="@Display.Raw(Model.Price)">@Display.Money(Model.Price)</dd>
+        <dt class="col-sm-3">Нотатки</dt><dd class="col-sm-9">@Model.Notes</dd>
+    </dl>
+</div></div>
+
+<h2 class="h5">Змінити статус</h2>
+<div class="d-flex flex-wrap gap-2 mb-3" id="status-actions" data-testid="status-actions">
+    @foreach (var st in Enum.GetValues<LessonStatus>().Where(s => s != Model.Status))
+    {
+        <form asp-action="SetStatus" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" name="status" value="@st" />
+            <button type="submit" class="btn btn-outline-dark" id="set-status-@st" data-testid="set-status-@st">@Display.Status(st)</button>
+        </form>
+    }
+</div>
+
+<a asp-action="Index" class="btn btn-link px-0" id="back-to-list" data-testid="back-to-list">&larr; До списку занять</a>

@@ -1,0 +1,50 @@
+@model IncomeReportViewModel
+@{
+    ViewData["Title"] = "Дохід за період";
+}
+
+<h1 data-testid="page-title">Дохід за період</h1>
+
+<form asp-action="Income" method="get" novalidate class="row g-2 align-items-end mb-3" id="income-form" data-testid="income-form">
+    <div class="col-sm-4 col-md-3">
+        <label for="from" class="form-label">З</label>
+        <input type="date" name="from" id="from" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control" data-testid="From" />
+    </div>
+    <div class="col-sm-4 col-md-3">
+        <label for="to" class="form-label">По</label>
+        <input type="date" name="to" id="to" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control" data-testid="To" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary" id="submit-button" data-testid="submit-button">Показати</button>
+    </div>
+    <div class="col-12">
+        @Html.ValidationMessage("From", null, new { @class = "text-danger", id = "From-error", data_testid = "From-error" })
+        @Html.ValidationMessage("to", null, new { @class = "text-danger", id = "To-error", data_testid = "To-error" })
+    </div>
+</form>
+
+@if (Model.Report is { } r)
+{
+    <div class="row g-3" id="income-report" data-testid="income-report">
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <div class="text-muted">Надходження (оплати)</div>
+                <div class="fs-3 fw-semibold text-success" id="income-total" data-testid="income-total" data-value="@Display.Raw(r.TotalPayments)">@Display.Money(r.TotalPayments)</div>
+                <div class="small text-muted">Кількість оплат: <span data-testid="income-count">@r.PaymentsCount</span></div>
+                <ul class="list-unstyled small mb-0 mt-2">
+                    @foreach (var m in Enum.GetValues<PaymentMethod>())
+                    {
+                        <li>@Display.Method(m): @Display.Money(r.PaymentsByMethod.GetValueOrDefault(m))</li>
+                    }
+                </ul>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <div class="text-muted">Вартість проведених занять</div>
+                <div class="fs-3 fw-semibold" id="income-lessons" data-testid="income-lessons" data-value="@Display.Raw(r.CompletedLessonsAmount)">@Display.Money(r.CompletedLessonsAmount)</div>
+                <div class="small text-muted">Проведено занять: <span data-testid="income-lessons-count">@r.CompletedLessonsCount</span></div>
+            </div></div>
+        </div>
+    </div>
+}

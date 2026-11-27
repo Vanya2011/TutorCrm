@@ -1,0 +1,12 @@
+@model CreateStudentDto
+@{
+    ViewData["Title"] = "Новий учень";
+}
+
+<h1 data-testid="page-title">Новий учень</h1>
+
+<form asp-action="Create" method="post" novalidate id="student-form" data-testid="student-form">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary" id="submit-button" data-testid="submit-button">Зберегти</button>
+    <a asp-action="Index" class="btn btn-outline-secondary" id="cancel-button" data-testid="cancel-button">Скасувати</a>
+</form>
